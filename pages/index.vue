@@ -244,7 +244,7 @@ async function submit() {
             <div class="shape s-yellow" data-speed="0.05" />
             <div class="shape s-coral" data-speed="-0.06" />
             <div class="shape s-violet" data-speed="0.09" />
-            <div class="photo" data-speed="-0.03"><img src="/img/arul.jpg" alt="Arul Murugan" width="470" height="510" fetchpriority="high"></div>
+            <div class="photo" data-speed="-0.03"><img src="/img/arul-hero.jpg" alt="Arul Murugan" width="470" height="510" fetchpriority="high"></div>
             <div class="sticker a"><svg viewBox="0 0 24 24" v-html="icons.phone" />Flutter</div>
             <div class="sticker b"><svg viewBox="0 0 24 24" v-html="icons.react" />React Native</div>
             <div class="sticker c"><svg viewBox="0 0 24 24" v-html="icons.code" />PHP · Laravel</div>
