@@ -261,3 +261,25 @@ html, body { overflow-x: clip; max-width: 100%; }
   .sticker.a { top: 22%; }
 }
 html { overflow-x: hidden; }
+
+/* ---------- mobile only: swipe carousels + read more ---------- */
+.swipe, .readmore { display: none; }
+@media (max-width: 960px) {
+  .cards, .projects, .stack {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin-inline: -22px; padding: 6px 22px 26px; scroll-padding-inline: 22px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .cards::-webkit-scrollbar, .projects::-webkit-scrollbar, .stack::-webkit-scrollbar { display: none; }
+  .cards > *, .projects > *, .stack > * { flex: 0 0 84%; scroll-snap-align: start; margin: 0; }
+  .stack > .sc { flex-basis: 88%; align-self: flex-start; }
+  .svc.rv, .proj.rv { opacity: 1; transform: none; filter: none; }
+  .svc:hover, .proj:hover { transform: none; }
+  .swipe { display: block; text-align: center; font-weight: 700; font-size: 0.85rem; margin-top: 4px; opacity: 0.7; letter-spacing: 0.03em; }
+  .dark .swipe { color: #fff; }
+  .more { margin-top: 28px; }
+
+  /* experience: show the first two points, rest behind Read more */
+  .sc:not(.open) li:nth-child(n+3) { display: none; }
+  .readmore { display: inline-block; margin: 0 0 18px; padding: 8px 18px; font-weight: 700; font-size: 0.85rem; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+  .readmore:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+}

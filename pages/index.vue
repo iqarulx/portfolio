@@ -111,6 +111,7 @@ const visitors = useState<number | null>('visitors', () => null)
 const { data: vc } = useFetch<{ count: number }>('/api/visitors', { lazy: true, server: false })
 watch(vc, (v) => { if (v && visitors.value === null) visitors.value = v.count })
 const showAll = ref(false)
+const openJob = reactive<Record<string, boolean>>({})
 async function toggleMore() {
   showAll.value = !showAll.value
   await nextTick()
@@ -293,6 +294,7 @@ async function submit() {
               <div class="tags"><span v-for="t in s.tags" :key="t" class="tag">{{ t }}</span></div>
             </article>
           </div>
+          <p class="swipe">Swipe to see more →</p>
         </div>
       </section>
 
@@ -301,16 +303,18 @@ async function submit() {
         <div class="container">
           <div class="head rv"><span class="label">Experience</span><h2 class="title">My <em>journey</em> so far</h2></div>
           <div class="stack">
-            <article v-for="(j, i) in jobs" :key="j.org" class="sc" :class="'k' + (i + 1)" :style="{ '--i': i }">
+            <article v-for="(j, i) in jobs" :key="j.org" class="sc" :class="['k' + (i + 1), { open: openJob[j.org] }]" :style="{ '--i': i }">
               <div class="yr">{{ j.yr }}<small>{{ j.span }}</small></div>
               <div>
                 <h3>{{ j.role }}</h3>
                 <div class="org">{{ j.org }}</div>
                 <ul><li v-for="p in j.points" :key="p">{{ p }}</li></ul>
+                <button type="button" class="readmore" @click="openJob[j.org] = !openJob[j.org]">{{ openJob[j.org] ? 'Show less' : 'Read more' }}</button>
                 <div class="tags"><span v-for="t in j.tags" :key="t" class="tag">{{ t }}</span></div>
               </div>
             </article>
           </div>
+          <p class="swipe">Swipe to see more →</p>
         </div>
       </section>
 
@@ -330,6 +334,7 @@ async function submit() {
               </div>
             </article>
           </div>
+          <p class="swipe">Swipe to see more →</p>
           <div class="more rv">
             <button class="btn" @click="toggleMore">{{ showAll ? 'Show fewer' : 'Show more apps (' + (work.length - 6) + ')' }}</button>
             <p>These are only my major apps. In total I've delivered 40+ projects and 20+ live apps across Srisoftwarez, FxCareer.eu and freelance work.</p>
