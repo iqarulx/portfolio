@@ -112,7 +112,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @keyframes bob { 50% { translate: 0 -12px; } }
 .badge { position: absolute; right: -2%; bottom: -4%; width: 130px; height: 130px; z-index: 4; display: grid; place-items: center; background: var(--violet); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); color: #fff; }
 .badge svg { position: absolute; inset: 6px; width: calc(100% - 12px); animation: spin 14s linear infinite; }
-.badge text { fill: #fff; font-family: var(--head); font-weight: 700; font-size: 11.5px; letter-spacing: 2px; }
+.badge text { fill: #fff; font-family: var(--head); font-weight: 700; font-size: 9.5px; letter-spacing: 0; }
 .badge span { font-size: 2rem; font-weight: 800; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -253,3 +253,11 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 .more { text-align: center; margin-top: 54px; }
 .more p { margin: 20px auto 0; max-width: 560px; font-weight: 500; }
 footer .container { align-items: center; }
+
+/* stop any element from widening the page on phones */
+html, body { overflow-x: clip; max-width: 100%; }
+@media (max-width: 960px) {
+  .sticker.b { top: 5%; right: -2%; }
+  .sticker.a { top: 22%; }
+}
+html { overflow-x: hidden; }

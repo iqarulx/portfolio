@@ -248,7 +248,7 @@ async function submit() {
             <div class="sticker b"><svg viewBox="0 0 24 24" v-html="icons.react" />React Native</div>
             <div class="sticker c"><svg viewBox="0 0 24 24" v-html="icons.code" />PHP · Laravel</div>
             <a href="#contact" class="badge" aria-label="Available for work">
-              <svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs><text><textPath href="#c">AVAILABLE FOR WORK • AVAILABLE FOR WORK •</textPath></text></svg>
+              <svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs><text><textPath href="#c" textLength="236" lengthAdjust="spacingAndGlyphs">AVAILABLE FOR WORK • AVAILABLE FOR WORK • </textPath></text></svg>
               <span>↗</span>
             </a>
           </div>
